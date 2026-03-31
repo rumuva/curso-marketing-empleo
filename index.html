@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso de Marketing para Desempleados</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+      --soft:#f8fafc;
+      --accent:#111827;
+      --accent-2:#334155;
+      --ok:#065f46;
+      --ok-bg:#ecfdf5;
+      --warn:#92400e;
+      --warn-bg:#fffbeb;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f8fafc 0%, #ffffff 40%, #f1f5f9 100%);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1240px, calc(100% - 32px)); margin:0 auto}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(226,232,240,.8);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:20px; padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand-icon{
+      width:44px; height:44px; border-radius:14px; background:#fff; color:#fff;
+      display:grid; place-items:center; font-size:20px; overflow:hidden; border:1px solid var(--line);
+    }
+    .brand-icon img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
+    .teacher-logo-card{display:flex;justify-content:center;align-items:center;min-height:180px}
+    .teacher-logo-card img{max-width:120px;height:auto;object-fit:contain}
+    .nav{display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:14px}
+    .nav a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px 20px; border-radius:16px; border:1px solid transparent;
+      font-weight:700; cursor:pointer; transition:.2s ease; font-size:15px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--accent); color:#fff}
+    .btn-light{background:#fff; border-color:var(--line); color:var(--text)}
+    .hero{padding:60px 0 40px}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .hero-badge{display:inline-flex; gap:8px; align-items:center; padding:10px 14px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--muted); font-size:14px; box-shadow:var(--shadow)}
+    h1{font-size:56px; line-height:1.04; margin:16px 0 0; letter-spacing:-.03em}
+    .hero p{font-size:20px; line-height:1.7; color:var(--muted); max-width:760px}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .stat-card{padding:18px}
+    .stat-value{font-size:28px; font-weight:800; margin-top:10px}
+    .stat-label{margin-top:6px; color:var(--muted); font-size:14px; line-height:1.5}
+    .hero-side{padding:18px}
+    .hero-side-dark{background:#111827; color:#fff; border-radius:26px; padding:24px}
+    .hero-side-dark p,.hero-side-dark li{color:#cbd5e1}
+    .feature-list{display:grid; gap:12px; margin-top:18px}
+    .feature-pill{background:rgba(255,255,255,.06); border-radius:18px; padding:14px}
+    .hero-mini{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+    .hero-mini .mini{background:var(--soft); border-radius:18px; padding:16px}
+    .hero-mini .mini h4{margin:0 0 8px; font-size:14px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.08em}
+    .hero-mini .mini p{margin:0; font-size:14px; line-height:1.6; color:var(--muted)}
+
+    section{padding:32px 0}
+    .section-title{text-align:center; max-width:860px; margin:0 auto 28px}
+    .eyebrow{display:inline-block; padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--accent-2); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase}
+    .section-title h2{font-size:42px; margin:14px 0 0; line-height:1.15; letter-spacing:-.03em}
+    .section-title p{font-size:18px; color:var(--muted); line-height:1.7; margin:12px 0 0}
+
+    .overview-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .overview-card{padding:22px}
+    .overview-card h3{margin:12px 0 0; font-size:22px}
+    .overview-card p{margin:12px 0 0; color:var(--muted); line-height:1.7}
+
+    .aula-top{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:18px}
+    .mini-stat{padding:18px}
+    .mini-stat .label{font-size:12px; text-transform:uppercase; letter-spacing:.16em; color:#64748b; font-weight:700}
+    .mini-stat .big{font-size:30px; font-weight:800; margin-top:10px}
+    .mini-stat .small{font-size:14px; color:var(--muted); margin-top:8px; line-height:1.5}
+    .progress-track{height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:12px}
+    .progress-bar{height:100%; background:#111827; width:0}
+
+    .aula-layout{display:grid; grid-template-columns:320px 1fr; gap:18px}
+    .sidebar{padding:18px; position:sticky; top:78px; height:fit-content}
+    .searchbox{display:flex; gap:8px; align-items:center; padding:12px 14px; border-radius:16px; background:var(--soft); border:1px solid var(--line); margin:14px 0}
+    .searchbox input{border:none; outline:none; width:100%; background:transparent; font-size:14px}
+    .module-list{display:grid; gap:10px}
+    .module-item{padding:14px; border-radius:20px; border:1px solid var(--line); background:#fff; cursor:pointer; transition:.2s ease}
+    .module-item:hover{border-color:#94a3b8}
+    .module-item.active{background:#111827; color:#fff; border-color:#111827}
+    .module-item .small{font-size:12px; text-transform:uppercase; letter-spacing:.16em; opacity:.7; font-weight:700}
+    .module-item .title{margin-top:6px; font-weight:700; line-height:1.45}
+    .module-item .hours{margin-top:4px; font-size:14px; opacity:.8}
+
+    .content-col{display:grid; gap:18px}
+    .module-hero{padding:24px}
+    .module-hero-top{display:flex; justify-content:space-between; gap:18px; align-items:flex-start}
+    .module-hero h3{font-size:34px; margin:8px 0 0; line-height:1.15}
+    .module-hero p{margin:14px 0 0; color:var(--muted); line-height:1.8}
+    .pill{display:inline-block; background:#f1f5f9; color:#334155; font-size:12px; font-weight:700; padding:8px 12px; border-radius:999px}
+    .final-task{background:var(--soft); border-radius:20px; padding:16px; min-width:260px}
+    .final-task h4{margin:0; font-size:14px}
+    .final-task p{margin:8px 0 0; font-size:14px; line-height:1.7}
+    .two-col{display:grid; grid-template-columns:.95fr 1.05fr; gap:18px; margin-top:18px}
+    .soft-card{background:var(--soft); border-radius:20px; padding:18px}
+    .soft-card h4{margin:0 0 14px; font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#64748b}
+    .list{display:grid; gap:10px}
+    .list-item{display:flex; gap:10px; align-items:flex-start; color:#334155; line-height:1.65}
+    .check{color:#111827; font-weight:900}
+    .tags{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{background:#fff; border-radius:999px; padding:10px 12px; font-size:14px; box-shadow:var(--shadow); color:#334155}
+
+    .split{display:grid; grid-template-columns:1.08fr .92fr; gap:18px}
+    .panel{padding:24px}
+    .panel h4{margin:0 0 16px; font-size:24px}
+    .lesson{padding:16px; border:1px solid var(--line); border-radius:20px; background:var(--soft)}
+    .lesson small{display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#64748b; font-weight:700; margin-bottom:8px}
+    .lesson h5{margin:0; font-size:18px}
+    .lesson p{margin:10px 0 0; color:var(--muted); line-height:1.75}
+
+    .resources-grid,.triple{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .resource-card,.triple .card{padding:18px}
+    .resource-card h5{margin:10px 0 0; font-size:18px}
+    .resource-card p{margin:10px 0 0; color:var(--muted); line-height:1.7}
+    .resource-state{margin-top:12px; padding:12px; border-radius:16px; border:1px dashed #cbd5e1; background:#fff; color:#475569; font-size:14px; font-weight:700}
+    .resource-full{display:grid; gap:14px; margin-top:16px}
+    .resource-content{padding:18px}
+    .resource-content h5{margin:10px 0 0; font-size:20px}
+    .resource-content p{margin:8px 0 0; color:var(--muted); line-height:1.7}
+
+    .quiz-wrap{padding:24px}
+    .quiz-top{display:flex; align-items:flex-start; justify-content:space-between; gap:18px}
+    .score-box{background:#111827; color:#fff; border-radius:22px; padding:18px 20px; min-width:170px}
+    .score-box .small{font-size:12px; text-transform:uppercase; letter-spacing:.18em; color:#cbd5e1; font-weight:700}
+    .score-box .big{font-size:36px; font-weight:800; margin-top:8px}
+    .question{padding:18px; background:var(--soft); border-radius:20px; border:1px solid var(--line)}
+    .question h5{margin:0 0 14px; font-size:18px; line-height:1.5}
+    .options{display:grid; gap:10px}
+    .option{padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:16px; cursor:pointer; transition:.15s ease; line-height:1.55}
+    .option:hover{border-color:#94a3b8}
+    .option.selected{background:#111827; color:#fff; border-color:#111827}
+    .quiz-bottom{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; margin-top:18px}
+    .feedback{padding:16px; border-radius:18px; background:var(--soft); line-height:1.7; color:#334155}
+
+    .certificate{padding:24px}
+    .certificate-top{display:flex; justify-content:space-between; gap:18px; align-items:flex-start}
+    .status-ok{background:var(--ok-bg); color:var(--ok); padding:12px 14px; border-radius:18px; font-weight:700}
+    .status-warn{background:var(--warn-bg); color:var(--warn); padding:12px 14px; border-radius:18px; font-weight:700}
+    .certificate-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; margin-top:18px}
+    .diploma{padding:22px; background:#fff; border:1px solid var(--line); border-radius:24px; text-align:center; min-height:340px; display:flex; flex-direction:column; justify-content:center}
+    .diploma .small{font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#64748b; font-weight:700}
+    .diploma h4{font-size:34px; margin:14px 0 0; line-height:1.15}
+    .diploma p{line-height:1.75; color:var(--muted); margin:14px 0 0}
+    .name-box{margin-top:20px; background:var(--soft); border-radius:18px; padding:18px; font-size:22px; font-weight:700}
+    .cert-stats{display:grid; gap:12px}
+    .cert-card{padding:18px; background:var(--soft); border-radius:22px; border:1px solid var(--line)}
+    .cert-card .label{font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#64748b}
+    .cert-card .big{font-size:34px; font-weight:800; margin-top:10px}
+    .cert-card p{margin:8px 0 0; color:var(--muted); line-height:1.7}
+
+    .nav-bottom{display:flex; justify-content:space-between; gap:12px; align-items:center; padding:22px 24px; background:#111827; color:#fff}
+    .nav-bottom h4{margin:8px 0 0; font-size:24px}
+    .btn-outline-dark{border:1px solid rgba(255,255,255,.2); color:#fff; background:transparent}
+
+    .modules-accordion{display:grid; gap:12px}
+    .acc{overflow:hidden}
+    .acc-head{padding:20px; display:flex; justify-content:space-between; gap:18px; align-items:flex-start; cursor:pointer}
+    .acc-head .left{display:flex; gap:14px}
+    .acc-head h3{margin:6px 0 0; font-size:22px}
+    .acc-head p{margin:8px 0 0; color:var(--muted)}
+    .acc-body{display:none; padding:0 20px 20px; border-top:1px solid var(--line)}
+    .acc.open .acc-body{display:block}
+
+    .method-grid, .outcome-grid, .faq-list{display:grid; gap:16px}
+    .method-grid{grid-template-columns:repeat(4,1fr)}
+    .outcome-grid{grid-template-columns:repeat(3,1fr)}
+    .faq-item{padding:20px}
+    .faq-item h4{margin:0 0 10px; font-size:20px}
+    .faq-item p{margin:0; color:var(--muted); line-height:1.75}
+
+    .cta-final{padding:26px; background:#111827; color:#fff}
+    .cta-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:center}
+    .cta-final p{color:#cbd5e1; line-height:1.8}
+    .contact-box{display:grid; gap:12px; background:rgba(255,255,255,.05); border-radius:24px; padding:18px}
+    .contact-item{background:rgba(255,255,255,.06); border-radius:18px; padding:14px}
+
+    footer{padding:24px 0 40px; color:#64748b}
+    .footer-inner{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:22px}
+
+    @media (max-width: 1100px){
+      .hero-grid,.aula-layout,.split,.certificate-grid,.cta-grid{grid-template-columns:1fr}
+      .aula-top{grid-template-columns:repeat(2,1fr)}
+      .overview-grid,.method-grid,.outcome-grid,.resources-grid,.triple,.stats{grid-template-columns:1fr 1fr}
+      .two-col{grid-template-columns:1fr}
+      .sidebar{position:static}
+    }
+    @media (max-width: 720px){
+      h1{font-size:40px}
+      .section-title h2{font-size:32px}
+      .nav{display:none}
+      .overview-grid,.method-grid,.outcome-grid,.resources-grid,.triple,.stats,.hero-mini,.aula-top,.quiz-bottom{grid-template-columns:1fr}
+      .module-hero-top,.quiz-top,.certificate-top,.topbar-inner{flex-direction:column; align-items:flex-start}
+      .btn{width:100%}
+      .cta-row{flex-direction:column}
+      .final-task{min-width:unset}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon"><img src="data:image/png;base64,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" alt="Logotipo de Rubén Muñoz Docente"></div>
+        <div>
+          <div>Marketing para el Empleo</div>
+          <div style="font-size:12px;color:#64748b;font-weight:400">Rubén Muñoz Valadés · Docente de FPE · Certificado profesional SSCE0110</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#aula">Aula</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="#aula">Entrar al aula</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">✔ Impartido por Rubén Muñoz Valadés · Docente de FPE · Certificado profesional SSCE0110</div>
+          <h1>Curso de marketing para desempleados</h1>
+          <p>Una web formativa completa impartida por Rubén Muñoz Valadés, docente de Formación Profesional para el Empleo con certificado profesional SSCE0110, pensada para ayudar a personas desempleadas a adquirir competencias de marketing, mejorar su perfil profesional y aumentar sus oportunidades de inserción laboral.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#aula">Entrar al aula</a>
+            <a class="btn btn-light" href="#quiz-general">Hacer mini test</a>
+          </div>
+          <div class="stats">
+            <div class="card stat-card">
+              <div style="font-size:28px">⏱</div>
+              <div class="stat-value">50 h</div>
+              <div class="stat-label">Duración orientativa del itinerario formativo.</div>
+            </div>
+            <div class="card stat-card">
+              <div style="font-size:28px">🎯</div>
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Enfoque práctico y comprensible para empezar desde cero.</div>
+            </div>
+            <div class="card stat-card">
+              <div style="font-size:28px">💼</div>
+              <div class="stat-value">6</div>
+              <div class="stat-label">Módulos orientados a empleabilidad, herramientas y proyecto final.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card hero-side">
+          <div class="hero-side-dark">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="font-size:28px">🖥</div>
+              <div>
+                <div style="font-weight:700">Qué incluye esta web del curso</div>
+                <div style="font-size:14px;color:#cbd5e1">Curso presentado por Rubén Muñoz Valadés · Docente de FPE · SSCE0110</div>
+              </div>
+            </div>
+            <div class="feature-list">
+              <div class="feature-pill">✔ Portada profesional orientada a captación</div>
+              <div class="feature-pill">✔ Programa completo por módulos y horas</div>
+              <div class="feature-pill">✔ Aula premium navegable</div>
+              <div class="feature-pill">✔ Tests por módulo y certificado final</div>
+              <div class="feature-pill">✔ Recursos premium integrados</div>
+            </div>
+          </div>
+          <div class="hero-mini">
+            <div class="mini">
+              <h4>Perfil de entrada</h4>
+              <p>Personas desempleadas, con o sin experiencia previa, interesadas en aprender marketing desde nivel inicial.</p>
+            </div>
+            <div class="mini">
+              <h4>Resultado esperado</h4>
+              <p>Mejorar empleabilidad, ganar confianza digital y crear materiales útiles para entrevistas o candidaturas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Visión general</span>
+          <h2>Un curso pensado para acceder a nuevas oportunidades</h2>
+          <p>Esta web presenta un itinerario formativo claro, útil y orientado al empleo. Está diseñado para que cualquier persona pueda empezar desde un nivel básico y avanzar hacia competencias prácticas aplicables a empresas, comercios, proyectos personales y autoempleo.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="card overview-card">
+            <div style="font-size:28px">💡</div>
+            <h3>Aprendizaje claro</h3>
+            <p>Contenidos explicados con lenguaje sencillo, ejemplos útiles y estructura progresiva.</p>
+          </div>
+          <div class="card overview-card">
+            <div style="font-size:28px">🛠</div>
+            <h3>Aplicación real</h3>
+            <p>Actividades prácticas, casos cercanos y proyecto final orientado a la inserción laboral.</p>
+          </div>
+          <div class="card overview-card">
+            <div style="font-size:28px">🔎</div>
+            <h3>Empleabilidad</h3>
+            <p>Enfoque específico en competencias que ayudan a buscar trabajo y posicionarse mejor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Docente del curso</span>
+          <h2>Rubén Muñoz Valadés · Docente de FPE con certificado profesional SSCE0110</h2>
+          <p>La formación está presentada desde un enfoque práctico, orientado a la empleabilidad y alineado con la Formación Profesional para el Empleo, integrando metodología aplicada y acompañamiento al aprendizaje.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="card overview-card teacher-logo-card">
+            <img src="data:image/png;base64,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" alt="Logotipo de Rubén Muñoz Docente">
+          </div>
+          <div class="card overview-card">
+            <h3>Perfil docente</h3>
+            <p>Docente de Formación Profesional para el Empleo, con orientación práctica, enfoque claro y adaptación a personas que necesitan mejorar su perfil profesional desde un nivel accesible.</p>
+          </div>
+          <div class="card overview-card">
+            <h3>Acreditación</h3>
+            <p>Certificado profesional SSCE0110, que acredita la capacitación para impartir acciones formativas de FPE con metodología didáctica, evaluación y acompañamiento al aprendizaje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aula">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Versión premium navegable</span>
+          <h2>Aula del curso con recorrido guiado</h2>
+          <p>Esta zona convierte la web en una experiencia más cercana a un curso real. El alumnado puede recorrer módulos, consultar progreso, revisar conceptos clave y navegar por el itinerario de forma ordenada.</p>
+        </div>
+
+        <div class="aula-top">
+          <div class="card mini-stat">
+            <div class="label">Progreso</div>
+            <div class="big" id="progressPercent">0%</div>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+          <div class="card mini-stat">
+            <div class="label">Módulo activo</div>
+            <div class="big" style="font-size:22px" id="activeModuleName">—</div>
+            <div class="small" id="activeModuleHours">—</div>
+          </div>
+          <div class="card mini-stat">
+            <div class="label">Conceptos</div>
+            <div class="big" id="activeConceptsCount">0</div>
+            <div class="small">Términos clave para fijar ideas</div>
+          </div>
+          <div class="card mini-stat">
+            <div class="label">Práctica</div>
+            <div class="big" style="font-size:22px">Aplicación real</div>
+            <div class="small">Cada módulo termina con actividad, evidencia y tarea final</div>
+          </div>
+          <div class="card mini-stat">
+            <div class="label">Completados</div>
+            <div class="big" id="completedCount">0/6</div>
+            <div class="small">Módulos con test respondido dentro del aula</div>
+          </div>
+        </div>
+
+        <div class="aula-layout">
+          <aside class="card sidebar">
+            <h3 style="margin:0;font-size:24px">Ruta del curso</h3>
+            <p style="margin:8px 0 0;color:#64748b;line-height:1.6">Selecciona un módulo y navega por el contenido.</p>
+            <div class="searchbox">
+              <span>🔍</span>
+              <input id="moduleSearch" type="text" placeholder="Buscar módulo o concepto..." />
+            </div>
+            <div class="module-list" id="moduleList"></div>
+          </aside>
+
+          <div class="content-col">
+            <div class="card module-hero">
+              <div class="module-hero-top">
+                <div>
+                  <span class="pill" id="modulePill">Módulo</span>
+                  <h3 id="moduleTitle">—</h3>
+                  <p id="moduleIntro">—</p>
+                </div>
+                <div class="final-task">
+                  <h4>Tarea final</h4>
+                  <p id="moduleFinalTask">—</p>
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="soft-card">
+                  <h4>Objetivos de aprendizaje</h4>
+                  <div class="list" id="objectivesList"></div>
+                </div>
+                <div class="soft-card">
+                  <h4>Conceptos clave</h4>
+                  <div class="tags" id="conceptsTags"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="split">
+              <div class="card panel">
+                <h4>Lecciones guiadas</h4>
+                <div id="lessonsWrap" class="list"></div>
+              </div>
+              <div style="display:grid;gap:18px">
+                <div class="card panel">
+                  <h4>Práctica guiada</h4>
+                  <div id="practiceList" class="list"></div>
+                </div>
+                <div class="card panel">
+                  <h4>Preguntas de reflexión</h4>
+                  <div id="reflectionList" class="list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card panel">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                <div>
+                  <h4 style="margin:0">Desarrollo didáctico completo</h4>
+                  <p style="color:#64748b;line-height:1.7;margin:10px 0 0">Explicaciones ampliadas y ejemplos aplicados para trabajar el módulo con mayor profundidad.</p>
+                </div>
+                <div class="tags" id="toolsTags"></div>
+              </div>
+              <div id="contentBlocksWrap" class="resource-full" style="margin-top:18px"></div>
+            </div>
+
+            <div class="triple">
+              <div class="card">
+                <h4 style="margin:0 0 12px;font-size:22px">Actividad principal</h4>
+                <p id="activityText" style="margin:0;color:#64748b;line-height:1.75"></p>
+              </div>
+              <div class="card">
+                <h4 style="margin:0 0 12px;font-size:22px">Evidencia evaluable</h4>
+                <p id="evidenceText" style="margin:0;color:#64748b;line-height:1.75"></p>
+              </div>
+              <div class="card">
+                <h4 style="margin:0 0 12px;font-size:22px">Criterios de evaluación</h4>
+                <div id="criteriaList" class="list"></div>
+              </div>
+            </div>
+
+            <div class="card panel">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                <div>
+                  <div class="eyebrow" style="font-size:11px">Recursos premium</div>
+                  <h4 style="margin:12px 0 0">Material de apoyo del módulo</h4>
+                  <p style="color:#64748b;line-height:1.7;margin:10px 0 0">Esta zona reúne plantillas, guías y checklists pensados para convertir la teoría en trabajo práctico y reutilizable.</p>
+                </div>
+                <div class="soft-card" style="padding:12px 14px"><span id="resourcesCount">0</span> recursos incluidos en este bloque</div>
+              </div>
+              <div class="resources-grid" id="resourcesGrid" style="margin-top:18px"></div>
+              <div class="resource-full" id="resourceFull"></div>
+            </div>
+
+            <div class="card quiz-wrap" id="quiz-general">
+              <div class="quiz-top">
+                <div>
+                  <div class="eyebrow" style="font-size:11px">Evaluación premium</div>
+                  <h4 style="margin:12px 0 0;font-size:30px">Test del módulo</h4>
+                  <p style="margin:10px 0 0;color:#64748b;line-height:1.7">Comprueba si has comprendido las ideas principales de este bloque. La corrección es inmediata y te ayuda a repasar antes de avanzar.</p>
+                </div>
+                <div class="score-box">
+                  <div class="small">Resultado actual</div>
+                  <div class="big" id="quizScore">0 / 0</div>
+                </div>
+              </div>
+              <div id="quizWrap" class="resource-full" style="margin-top:18px"></div>
+              <div class="quiz-bottom">
+                <div class="feedback" id="quizFeedback">Selecciona respuestas para ver tu resultado.</div>
+                <button class="btn btn-light" id="resetQuiz">Reiniciar test</button>
+              </div>
+            </div>
+
+            <div class="card certificate">
+              <div class="certificate-top">
+                <div>
+                  <div class="eyebrow" style="font-size:11px">Certificado final</div>
+                  <h4 style="margin:12px 0 0;font-size:30px">Estado del diploma del curso</h4>
+                  <p style="margin:10px 0 0;color:#64748b;line-height:1.7">El certificado se considera preparado cuando el alumno ha recorrido el aula y ha completado los tests de todos los módulos.</p>
+                </div>
+                <div id="certificateStatus" class="status-warn">Certificado en progreso</div>
+              </div>
+              <div class="certificate-grid">
+                <div class="soft-card">
+                  <div class="label" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#64748b;font-weight:700">Vista previa</div>
+                  <div class="diploma" style="margin-top:12px">
+                    <div class="small">Diploma de aprovechamiento</div>
+                    <h4>Curso de Marketing para el Empleo</h4>
+                    <p>Se reconoce la participación y el aprovechamiento del itinerario formativo en marketing, marca personal, contenidos, herramientas digitales e inserción laboral.</p>
+                    <div class="name-box">Alumno/a</div>
+                    <div class="resources-grid" style="margin-top:18px">
+                      <div class="soft-card" style="padding:14px">Duración orientativa: 50 horas</div>
+                      <div class="soft-card" style="padding:14px">Modalidad: aula web premium</div>
+                      <div class="soft-card" style="padding:14px">Estado: <span id="diplomaState">En progreso</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cert-stats">
+                  <div class="cert-card">
+                    <div class="label">Progreso del certificado</div>
+                    <div class="big" id="certCompleted">0/6</div>
+                    <p>Módulos con evaluación completada dentro del aula.</p>
+                  </div>
+                  <div class="cert-card">
+                    <div class="label">Excelencia</div>
+                    <div class="big" id="perfectModules">0/6</div>
+                    <p>Módulos superados con puntuación completa en su test.</p>
+                  </div>
+                  <div class="cert-card">
+                    <div class="label">Condiciones</div>
+                    <div class="list" style="margin-top:12px">
+                      <div class="list-item"><span class="check">✔</span><span>Completar los tests de los 6 módulos dentro del aula.</span></div>
+                      <div class="list-item"><span class="check">✔</span><span>Recorrer el itinerario y revisar recursos y tareas finales.</span></div>
+                      <div class="list-item"><span class="check">✔</span><span>Utilizar el proyecto final como evidencia de aprendizaje y empleabilidad.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card nav-bottom">
+              <div>
+                <div style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#cbd5e1;font-weight:700">Navegación del curso</div>
+                <h4>Continúa con el siguiente bloque o repasa el anterior</h4>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button id="prevModule" class="btn btn-outline-dark">Módulo anterior</button>
+                <button id="nextModule" class="btn btn-light">Siguiente módulo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modulos">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Programa</span>
+          <h2>Módulos completos del curso</h2>
+          <p>La estructura está organizada para combinar conocimientos, práctica y orientación al empleo. Puedes desplegar cada módulo para ver sus contenidos y una actividad asociada.</p>
+        </div>
+        <div class="modules-accordion" id="accordion"></div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Metodología</span>
+          <h2>Cómo se trabajaría este curso</h2>
+          <p>La propuesta combina explicación guiada, trabajo práctico, acompañamiento y orientación profesional, para que el alumnado no solo aprenda teoría, sino que sea capaz de demostrar competencias.</p>
+        </div>
+        <div class="method-grid">
+          <div class="card overview-card"><div style="font-size:28px">📘</div><h3>Explicación sencilla</h3><p>Cada bloque parte de ejemplos fáciles y vocabulario comprensible.</p></div>
+          <div class="card overview-card"><div style="font-size:28px">🧩</div><h3>Práctica guiada</h3><p>Se realizan ejercicios, análisis de casos y pequeñas tareas aplicadas.</p></div>
+          <div class="card overview-card"><div style="font-size:28px">🖥</div><h3>Herramientas reales</h3><p>Se usan recursos digitales que ya están presentes en el entorno laboral.</p></div>
+          <div class="card overview-card"><div style="font-size:28px">🎓</div><h3>Proyecto final</h3><p>El alumno termina con una evidencia práctica que puede mostrar profesionalmente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Cierre del curso</span>
+          <h2>Qué se lleva el alumnado al finalizar</h2>
+          <p>Al terminar el itinerario, la persona participante no solo habrá conocido conceptos básicos de marketing, sino que dispondrá de materiales, ejercicios y una evidencia final que puede utilizar para reforzar su perfil profesional.</p>
+        </div>
+        <div class="outcome-grid">
+          <div class="card overview-card"><h3>Competencias aplicadas</h3><p>Comprensión básica del marketing, comunicación orientada al cliente, uso de herramientas digitales, creación de contenidos y capacidad para plantear acciones sencillas.</p></div>
+          <div class="card overview-card"><h3>Material profesionalizable</h3><p>CV mejorado, perfil digital más claro, publicaciones, mini estrategias, ejercicios prácticos y un proyecto final que puede servir como muestra de trabajo.</p></div>
+          <div class="card overview-card"><h3>Orientación a empleo</h3><p>Una visión más clara de salidas profesionales, competencias transferibles y pasos concretos para seguir mejorando después del curso.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Dudas habituales</h2>
+          <p>Respuestas rápidas para entender a quién va dirigido el curso y cómo puede aprovecharse.</p>
+        </div>
+        <div class="faq-list">
+          <div class="card faq-item"><h4>¿Necesito experiencia previa?</h4><p>No. El curso está pensado para personas desempleadas que quieren empezar desde cero y mejorar su empleabilidad con competencias de marketing muy prácticas.</p></div>
+          <div class="card faq-item"><h4>¿Qué aprenderé exactamente?</h4><p>Aprenderás fundamentos de marketing, marca personal, uso de redes sociales, creación de contenidos, herramientas digitales e inteligencia artificial aplicada a tareas reales.</p></div>
+          <div class="card faq-item"><h4>¿Sirve para buscar trabajo aunque no quiera ser especialista en marketing?</h4><p>Sí. Muchas de las competencias trabajadas sirven para comercio, atención al cliente, ventas, administración, autoempleo y mejora del perfil profesional.</p></div>
+          <div class="card faq-item"><h4>¿Habrá actividades prácticas?</h4><p>Sí. La web incluye enfoque por proyectos, ejercicios por módulo, casos prácticos y un proyecto final orientado a demostrar competencias reales.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card cta-final">
+          <div class="cta-grid">
+            <div>
+              <div class="eyebrow" style="background:rgba(255,255,255,.05);color:#cbd5e1;border-color:rgba(255,255,255,.12)">Docente · FPE · SSCE0110</div>
+              <h2 style="font-size:44px;line-height:1.08;margin:16px 0 0">¿Quieres convertir esta base en una web todavía más profesional?</h2>
+              <p>Esta versión ya funciona como web de presentación y aula del curso impartido por Rubén Muñoz Valadés, docente de FPE con certificado profesional SSCE0110. A partir de aquí se puede ampliar con formulario real, alumnos, seguimiento, vídeos y certificados exportables.</p>
+            </div>
+            <div class="contact-box">
+              <div class="contact-item"><strong>Contacto</strong><br>correo@tucurso.com</div>
+              <div class="contact-item"><strong>Modalidad</strong><br>Online · presencial · aula virtual</div>
+              <div class="contact-item"><strong>Dirigido a</strong><br>Personas desempleadas que buscan mejorar su empleabilidad</div>
+              <a class="btn btn-light" href="#inicio">Volver arriba</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 · Curso de Marketing para el Empleo</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#inicio">Inicio</a>
+        <a href="#aula">Aula</a>
+        <a href="#modulos">Programa</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const modules = [
+      {
+        id: 1,
+        title: "Fundamentos del marketing y empleabilidad",
+        hours: 8,
+        intro: "Este módulo introduce al alumnado en la lógica del marketing actual y su relación directa con la búsqueda de empleo. La idea principal es entender que el marketing no consiste solo en vender, sino en detectar necesidades, comunicar valor y conectar soluciones con personas concretas. El enfoque es totalmente práctico: entender cómo piensa una empresa, qué espera de una persona que se inicia y cómo transformar ese conocimiento en una oportunidad laboral.",
+        objectives: [
+          "Comprender qué es el marketing y para qué sirve en la empresa y en el empleo.",
+          "Identificar perfiles profesionales vinculados al marketing digital y comercial.",
+          "Reconocer competencias básicas que hoy valoran empresas y comercios.",
+          "Relacionar el marketing con necesidades reales del tejido productivo y del autoempleo."
+        ],
+        lessons: [
+          {title:"Qué es el marketing y por qué importa", text:"Se trabaja la definición de marketing con ejemplos cotidianos: una tienda de barrio, una academia, una peluquería o un profesional autónomo. El alumnado aprende que el marketing busca atraer, convencer y fidelizar clientes mediante propuestas útiles y mensajes adecuados. Se explica que toda organización necesita comunicar bien lo que ofrece y que, por tanto, el marketing está presente en muchos puestos, incluso cuando el cargo no se llama exactamente marketing."},
+          {title:"Perfiles profesionales con más salida", text:"Se presentan puestos como auxiliar de marketing, community manager junior, apoyo comercial, atención al cliente digital, redacción de contenidos básicos y apoyo a ecommerce. Se analizan sus tareas reales y el nivel de entrada más habitual. El alumnado entiende que muchas ofertas mezclan competencias de marketing, ventas, administración, comunicación y atención al cliente."},
+          {title:"Competencias clave para empezar desde cero", text:"Se explican habilidades como comunicación escrita, organización, iniciativa, uso básico de herramientas digitales, atención al detalle y capacidad para entender al cliente. Se relacionan con ofertas de empleo reales y se muestra cómo una persona puede partir de experiencia previa en otros sectores y reorientarla hacia funciones de marketing o apoyo comercial."},
+          {title:"Mapa de oportunidades laborales", text:"El alumnado distingue entre empleo por cuenta ajena, autoempleo, apoyo a pequeños negocios y trabajo remoto. Se reflexiona sobre sectores cercanos donde aplicar conocimientos de marketing sin necesidad de ser especialista senior. Se trabaja la idea de empleabilidad como capacidad de adaptarse, aprender y presentar valor de forma clara."}
+        ],
+        keyConcepts:["Necesidad","Cliente ideal","Propuesta de valor","Comunicación","Canal","Captación","Conversión","Fidelización","Empleabilidad","Perfil profesional"],
+        contentBlocks:[
+          {title:"1. El marketing está en más empleos de los que parece", text:"Muchas personas piensan que el marketing solo pertenece a grandes empresas o a perfiles muy técnicos, pero en realidad está presente en tareas cotidianas: redactar una oferta atractiva, preparar un escaparate, responder a un cliente por WhatsApp, publicar en redes, diseñar una promoción o explicar con claridad un servicio. Este bloque ayuda a romper prejuicios y a entender que aprender marketing mejora la empleabilidad incluso en puestos de ventas, administración, comercio, formación, atención al público y emprendimiento.", example:"Ejemplo: una academia no solo da clases; también necesita explicar su oferta, captar alumnado, cuidar su imagen y comunicar resultados. Todo eso es marketing aplicado."},
+          {title:"2. Diferencia entre vender, comunicar y aportar valor", text:"Se analiza una idea clave: vender sin entender la necesidad del cliente suele funcionar mal. El marketing moderno parte de observar qué problema tiene una persona, qué desea conseguir y cómo puede ayudarse desde una oferta concreta. El alumnado aprende a pasar de mensajes genéricos como somos los mejores a mensajes útiles como te ayudamos a encontrar trabajo con formación práctica.", example:"Ejemplo: no es lo mismo anunciar curso de marketing que comunicar aprende marketing desde cero para mejorar tu perfil profesional y acceder a nuevas oportunidades laborales."},
+          {title:"3. Cómo piensa una empresa cuando publica una oferta", text:"En este bloque se estudia qué suele buscar una empresa: personas resolutivas, que sepan comunicarse, que usen herramientas básicas y que comprendan al cliente. Muchas veces la empresa no espera un experto, sino alguien con actitud, base práctica y capacidad para aprender rápido. Esto resulta especialmente útil para alumnado desempleado que siente que no cumple el 100 % de los requisitos.", example:"Ejemplo: una pyme puede pedir redes sociales, atención al cliente y apoyo administrativo en una sola oferta. Eso significa que valora perfiles polivalentes con base digital y buena comunicación."},
+          {title:"4. Empleabilidad: convertir conocimientos en oportunidades", text:"La empleabilidad no depende únicamente de tener títulos. También influye saber explicar lo que uno puede aportar, adaptar la experiencia previa y demostrar iniciativa. Este bloque conecta el marketing con la marca personal y la búsqueda activa de trabajo. Se ayuda al alumnado a identificar fortalezas transferibles desde otros sectores: ventas, administración, docencia, comercio o atención al público.", example:"Ejemplo: una persona que ha trabajado atendiendo clientes ya posee competencias de comunicación, detección de necesidades y trato profesional. Esas habilidades pueden reformularse para puestos de apoyo comercial o marketing básico."}
+        ],
+        guidedPractice:[
+          "Busca una oferta de empleo relacionada con marketing, ventas o atención al cliente digital y subraya las competencias más repetidas.",
+          "Elige un negocio local de tu entorno y explica en 5 líneas cómo utiliza el marketing aunque quizá no lo nombre así.",
+          "Redacta una propuesta de valor sencilla para ese negocio con la estructura: ayudamos a + público + a conseguir + resultado.",
+          "Haz una lista de 5 capacidades tuyas que puedan servir en un puesto relacionado con marketing o apoyo comercial."
+        ],
+        reflectionQuestions:[
+          "¿Qué prejuicios tenía sobre el marketing antes de empezar este módulo?",
+          "¿En qué trabajos cercanos a mí se utiliza el marketing aunque no aparezca en el nombre del puesto?",
+          "¿Qué habilidades de mi experiencia anterior puedo reutilizar mejor?",
+          "¿Qué me falta aprender para sentirme más preparado para una oferta de este ámbito?"
+        ],
+        tools:["LinkedIn","portales de empleo","Google Maps","buscadores de ofertas"],
+        activity:"Analiza 3 ofertas reales de empleo en marketing o ventas, identifica funciones repetidas y redacta qué competencias personales ya tienes y cuáles necesitas reforzar.",
+        evidence:"Entrega una ficha comparativa de ofertas con conclusiones personales sobre oportunidades laborales.",
+        finalTask:"Elabora una ficha final del módulo con tres apartados: qué es el marketing, en qué puestos puede aplicarse y por qué puede mejorar tu empleabilidad actual.",
+        assessmentCriteria:[
+          "Comprende y explica correctamente el concepto de marketing.",
+          "Relaciona el marketing con puestos de trabajo reales y cercanos.",
+          "Identifica competencias personales transferibles al ámbito profesional.",
+          "Presenta una reflexión final clara, ordenada y útil para su itinerario laboral."
+        ]
+      },
+      {
+        id: 2,
+        title: "Marca personal para encontrar trabajo",
+        hours: 8,
+        intro: "En este módulo el alumnado aprende a presentarse profesionalmente de forma clara, creíble y atractiva. No se trata de aparentar, sino de ordenar la experiencia, comunicar fortalezas y mostrar valor real para una empresa o proyecto. La marca personal se trabaja aquí como una herramienta práctica para encontrar trabajo, mejorar la visibilidad y transmitir una imagen profesional coherente.",
+        objectives:[
+          "Definir una propuesta de valor profesional sencilla y coherente.",
+          "Mejorar el CV y el perfil digital para aumentar la visibilidad.",
+          "Aprender a presentarse con seguridad en redes y entrevistas.",
+          "Identificar fortalezas, experiencia transferible y elementos diferenciadores."
+        ],
+        lessons:[
+          {title:"Propuesta de valor profesional", text:"Se guía al alumnado para responder a tres preguntas: qué sé hacer, a quién puedo ayudar y por qué una empresa debería fijarse en mí. Con ello se construye una base para el CV, LinkedIn y la entrevista. Se insiste en evitar descripciones genéricas y en concretar capacidades reales y útiles."},
+          {title:"Currículum con enfoque comercial y digital", text:"Se revisan estructura, titular profesional, extracto, experiencia, logros y competencias. Se enseña a evitar currículums genéricos y a adaptar el documento a puestos de marketing, ventas, atención al cliente o soporte digital. El alumnado aprende a destacar resultados, responsabilidades y habilidades transferibles."},
+          {title:"LinkedIn paso a paso", text:"Se explica cómo optimizar foto, titular, acerca de, experiencia, aptitudes y publicaciones. El alumnado comprende que LinkedIn no es solo una red social, sino un escaparate profesional que puede reforzar el currículum y abrir contactos y oportunidades."},
+          {title:"Portafolio básico", text:"Se muestra cómo reunir trabajos sencillos: textos, publicaciones, ideas de campañas, diseños básicos o mini proyectos. El objetivo es demostrar iniciativa incluso cuando todavía no se ha trabajado formalmente en marketing. Se valora la claridad, el orden y la utilidad por encima del diseño complejo."}
+        ],
+        keyConcepts:["Marca personal","Propuesta de valor","Titular profesional","Logros","Perfil digital","Visibilidad","Posicionamiento","Networking","Portafolio","Experiencia transferible"],
+        contentBlocks:[
+          {title:"1. Qué es realmente la marca personal", text:"La marca personal no consiste en aparentar ni en inventarse un personaje. Consiste en hacer visible lo que una persona sabe hacer, cómo trabaja y qué valor puede aportar. En la búsqueda de empleo, una marca personal bien construida ayuda a transmitir profesionalidad, coherencia y confianza. Esto es especialmente importante cuando una persona procede de otros sectores y necesita recolocar su experiencia en un nuevo contexto laboral.", example:"Ejemplo: una persona con experiencia en comercio puede presentarse no solo como vendedora, sino como profesional con capacidad de atención al cliente, comunicación, detección de necesidades y apoyo a acciones comerciales."},
+          {title:"2. Cómo detectar tus fortalezas sin inventar nada", text:"Muchas personas desempleadas infravaloran lo que ya saben hacer porque asocian valor solo con títulos o puestos muy concretos. En este bloque se enseña a detectar habilidades reales nacidas de la experiencia previa: trato con clientes, organización, gestión de tareas, resolución de problemas, redacción de mensajes, seguimiento de incidencias o apoyo administrativo. El objetivo es transformar la experiencia dispersa en un perfil profesional legible para el mercado.", example:"Ejemplo: haber trabajado respondiendo llamadas, organizando documentación o atendiendo personas puede reformularse como competencias de comunicación, organización y orientación al cliente."},
+          {title:"3. CV, titular y extracto: decir mucho con claridad", text:"Se trabaja cómo redactar un titular profesional concreto, cómo resumir el perfil en pocas líneas y cómo ordenar la experiencia de manera comprensible. El alumno aprende que un CV no debe limitarse a enumerar trabajos, sino mostrar con claridad qué puede aportar y para qué tipo de puesto encaja mejor. También se ve la diferencia entre tareas y logros.", example:"Ejemplo: en lugar de poner trabajé en atención al cliente, puede redactarse Atención y orientación a clientes, resolución de consultas e incidencias, y apoyo en tareas comerciales y administrativas."},
+          {title:"4. LinkedIn y presencia digital con sentido", text:"En este bloque se explica que la presencia digital debe reforzar la candidatura, no complicarla. Se trabaja una foto adecuada, un titular bien pensado, un resumen profesional y una selección coherente de experiencia, aptitudes y publicaciones. También se introduce la idea de networking sencillo: seguir empresas, interactuar con contenido útil y construir una imagen profesional activa.", example:"Ejemplo: una publicación breve sobre lo que se está aprendiendo en un curso puede mostrar iniciativa, interés por el sector y ganas de seguir mejorando."}
+        ],
+        guidedPractice:[
+          "Redacta tres versiones de tu titular profesional y elige la más clara y específica.",
+          "Haz una lista de 10 habilidades que ya tienes por tu experiencia laboral o personal y clasifícalas en comunicación, organización, digital y relación con clientes.",
+          "Reescribe dos experiencias laborales antiguas con lenguaje más profesional y orientado a competencias.",
+          "Escribe un extracto breve para LinkedIn explicando quién eres, qué puedes aportar y hacia dónde quieres orientarte."
+        ],
+        reflectionQuestions:[
+          "¿Qué imagen profesional estoy transmitiendo ahora mismo?",
+          "¿Qué fortalezas reales no estoy sabiendo comunicar bien?",
+          "¿Qué experiencias anteriores pueden tener más valor del que pensaba?",
+          "¿Cómo puedo mejorar mi visibilidad profesional en los próximos 15 días?"
+        ],
+        tools:["Canva","LinkedIn","Google Docs","Notion"],
+        activity:"Redacta un titular profesional, un extracto de LinkedIn, una breve biografía profesional y un CV adaptado a una oferta concreta.",
+        evidence:"Presentación completa de marca personal: CV, titular profesional, extracto y perfil digital mejorado.",
+        finalTask:"Elabora un dossier personal básico con tu titular, propuesta de valor, extracto profesional, experiencia reformulada y una primera versión de tu perfil digital.",
+        assessmentCriteria:[
+          "Define de forma clara una propuesta de valor profesional.",
+          "Presenta un CV y un perfil digital con redacción más concreta y orientada al puesto.",
+          "Identifica y comunica experiencia transferible de forma convincente.",
+          "Muestra coherencia entre objetivo profesional, discurso y materiales entregados."
+        ]
+      },
+      {
+        id: 3,
+        title: "Marketing digital práctico",
+        hours: 10,
+        intro: "Este módulo aterriza el marketing digital en situaciones sencillas y reales. El alumnado entiende cómo una empresa atrae clientes en internet y cómo se organiza una estrategia básica sin tecnicismos innecesarios. El objetivo no es abrumar con teoría compleja, sino aprender a pensar con lógica comercial: a quién me dirijo, qué problema tiene, qué le ofrezco y por qué canal voy a comunicarlo.",
+        objectives:[
+          "Comprender el recorrido de una persona desde que descubre una marca hasta que compra o contacta.",
+          "Conocer los principales canales digitales y su función.",
+          "Diseñar una mini estrategia para un negocio local o pequeño proyecto.",
+          "Aprender a redactar mensajes básicos conectados con necesidades reales."
+        ],
+        lessons:[
+          {title:"Embudo de marketing explicado fácil", text:"Se trabajan las fases de atracción, interés, confianza, conversión y fidelización. El alumnado aprende que cada canal cumple una función diferente y que no todo se reduce a publicar por publicar. Se insiste en que una persona puede ver una publicación, visitar una web, escribir por WhatsApp y decidir más tarde; ese recorrido forma parte del marketing."},
+          {title:"Canales digitales", text:"Se estudian web, buscadores, redes sociales, WhatsApp Business y email. Se explica para qué sirve cada canal y en qué momento conviene usarlo según el tipo de negocio o público. También se trabaja la idea de coherencia: no hace falta estar en todas partes, sino elegir bien dónde conviene tener presencia."},
+          {title:"Buyer persona y segmentación", text:"Se enseña a describir un cliente ideal con datos simples: edad orientativa, problema, necesidad, motivación y comportamiento digital. Con ello se mejora la precisión del mensaje. El alumnado comprende que dirigirse a todo el mundo suele debilitar la comunicación."},
+          {title:"Mensajes que conectan", text:"El alumno practica cómo transformar características en beneficios. Se trabaja la diferencia entre hablar del producto y hablar de la necesidad real del cliente. Se enseñan fórmulas sencillas para redactar mensajes útiles, claros y persuasivos sin sonar artificial."}
+        ],
+        keyConcepts:["Embudo de marketing","Atracción","Interés","Conversión","Fidelización","Canal digital","Buyer persona","Segmentación","Beneficio","Mensaje clave"],
+        contentBlocks:[
+          {title:"1. Qué es una estrategia digital básica", text:"Una estrategia digital básica consiste en tomar decisiones con sentido. No es simplemente abrir una cuenta en redes o publicar una oferta. Es definir un objetivo concreto, elegir un público, crear un mensaje adecuado y seleccionar los canales más útiles. Este bloque enseña al alumnado a dejar de improvisar y a pensar cada acción digital como parte de un plan, aunque sea pequeño y sencillo.", example:"Ejemplo: si una academia quiere captar alumnado adulto, puede usar Google para búsquedas concretas, Facebook para visibilidad local y WhatsApp para resolver dudas y facilitar la matrícula."},
+          {title:"2. El recorrido del cliente desde que descubre hasta que decide", text:"En este bloque se explica que las personas no suelen comprar o contactar a la primera. Antes necesitan descubrir la oferta, entenderla, confiar y sentir que les conviene. El embudo de marketing ayuda a visualizar ese proceso. El alumnado aprende que una publicación puede servir para llamar la atención, una web para explicar mejor y una conversación por WhatsApp para cerrar la decisión.", example:"Ejemplo: una persona ve un anuncio de clases de inglés, entra en la web para comprobar horarios y precios, lee opiniones y finalmente escribe para pedir información. Todo eso forma parte del recorrido del cliente."},
+          {title:"3. Elegir bien el canal según el objetivo", text:"No todos los canales sirven para lo mismo. Una web ayuda a explicar y ordenar la información; las redes aportan visibilidad; el email permite seguimiento; WhatsApp facilita la atención directa; Google favorece que te encuentren cuando ya existe interés. Este bloque ayuda a comprender que la clave no es usar muchas herramientas, sino entender la función de cada una.", example:"Ejemplo: para una tienda local puede ser más rentable tener una ficha de Google bien cuidada y un WhatsApp activo que abrir cinco redes sociales mal atendidas."},
+          {title:"4. Hablar para el cliente, no para uno mismo", text:"Muchas empresas comunican centrándose demasiado en sí mismas: quiénes son, cuánto tiempo llevan o lo buenos que son. Aunque esos datos pueden ayudar, lo que más conecta es explicar qué problema se resuelve, qué beneficio obtiene la persona y por qué debería prestar atención. El alumnado trabaja cómo cambiar mensajes autocentrados por mensajes orientados al cliente.", example:"Ejemplo: en lugar de somos una empresa con años de experiencia, puede resultar más eficaz decir te ayudamos a ahorrar tiempo y organizar mejor tu negocio con un servicio claro y cercano."}
+        ],
+        guidedPractice:[
+          "Elige un negocio real o ficticio y define un objetivo digital concreto para los próximos 30 días.",
+          "Describe su cliente ideal en 6 puntos: edad aproximada, necesidad, problema, motivación, canal preferido y objeción principal.",
+          "Selecciona 3 canales digitales y explica para qué usarías cada uno.",
+          "Redacta un mensaje principal que convierta una característica del servicio en un beneficio claro para el cliente."
+        ],
+        reflectionQuestions:[
+          "¿Estoy entendiendo la diferencia entre presencia digital y estrategia digital?",
+          "¿Qué canal tendría más sentido para un negocio pequeño de mi entorno?",
+          "¿Qué errores cometen muchas empresas al comunicar lo que ofrecen?",
+          "¿Cómo puedo explicar mejor el valor de un producto o servicio sin sonar genérico?"
+        ],
+        tools:["Google","Google Business Profile","WhatsApp Business","hojas de cálculo"],
+        activity:"Diseña una estrategia básica para un negocio local indicando objetivo, público, propuesta de valor, canales y mensaje principal.",
+        evidence:"Documento estratégico de una página con planteamiento básico de marketing digital.",
+        finalTask:"Prepara una mini estrategia digital con cinco apartados: objetivo, cliente ideal, canales elegidos, mensaje principal y acción concreta para captar interés.",
+        assessmentCriteria:[
+          "Comprende y explica el recorrido básico del cliente en un entorno digital.",
+          "Selecciona canales de forma coherente con el objetivo planteado.",
+          "Define un cliente ideal de manera práctica y comprensible.",
+          "Redacta mensajes centrados en beneficios y necesidades reales."
+        ]
+      },
+      {
+        id: 4,
+        title: "Redes sociales, contenidos y visibilidad",
+        hours: 8,
+        intro: "En este módulo el alumnado aprende a crear contenido útil, ordenado y coherente. El objetivo no es convertirse en influencer, sino entender cómo usar las redes sociales con intención profesional y comercial. Se trabaja la visibilidad como una herramienta para generar confianza, atraer atención y apoyar la empleabilidad o la captación de clientes de un negocio.",
+        objectives:[
+          "Saber planificar contenidos con una finalidad concreta.",
+          "Redactar publicaciones sencillas y claras para distintos canales.",
+          "Crear un calendario de contenidos realista y sostenible.",
+          "Entender cómo las redes sociales pueden apoyar la marca personal y la actividad comercial."
+        ],
+        lessons:[
+          {title:"Qué publicar y para qué", text:"Se diferencian publicaciones informativas, promocionales, testimoniales, educativas y de confianza. El alumnado entiende que cada contenido debe responder a un objetivo: atraer, informar, demostrar, conectar o invitar a actuar. Se evita así publicar sin estrategia."},
+          {title:"Calendario semanal", text:"Se enseña a planificar una semana o un mes de contenidos equilibrando frecuencia, formato y temática. Se evita improvisar y se gana orden. El alumnado aprende a distribuir ideas para no repetir siempre el mismo tipo de publicación."},
+          {title:"Copywriting básico para redes", text:"Se practican aperturas, llamadas a la acción, beneficios y estructura simple de textos para Instagram, Facebook y LinkedIn. También se revisan errores habituales: textos vagos, demasiado largos o sin objetivo claro."},
+          {title:"Diseño visual sencillo", text:"Se muestra cómo crear piezas visuales limpias, legibles y profesionales sin ser diseñador. Se trabajan titulares, jerarquía visual, color y coherencia básica de marca. La prioridad es comunicar bien, no recargar el diseño."}
+        ],
+        keyConcepts:["Contenido","Calendario editorial","Visibilidad","Copywriting","Llamada a la acción","Formato","Engagement","Confianza","Coherencia visual","Frecuencia"],
+        contentBlocks:[
+          {title:"1. Publicar con intención: cada contenido debe cumplir una función", text:"Uno de los errores más comunes en redes sociales es publicar por obligación o por rutina, sin saber qué se quiere conseguir. En este bloque el alumnado aprende que cada publicación debe tener una finalidad concreta. Algunos contenidos sirven para informar, otros para enseñar, otros para mostrar resultados y otros para invitar a contactar o comprar. Comprender esta lógica permite crear contenidos más útiles y menos improvisados.", example:"Ejemplo: una academia puede publicar un consejo práctico para atraer atención, una opinión de un alumno para generar confianza y un recordatorio de matrícula para promover la acción."},
+          {title:"2. Cómo organizar un calendario de contenidos sin agobiarse", text:"Planificar no significa producir enormes cantidades de contenido, sino decidir con antelación qué se va a comunicar y cuándo. Este bloque enseña a trabajar con bloques temáticos, días fijos, tipos de contenido y objetivos semanales. El alumnado aprende que un calendario sencillo mejora la constancia y reduce la sensación de improvisación constante.", example:"Ejemplo: lunes consejo útil, miércoles publicación de confianza y viernes llamada a la acción. Esa estructura simple ya puede sostener una presencia básica y coherente."},
+          {title:"3. Escribir para que te lean: copywriting básico y claro", text:"No hace falta escribir como un publicista experto para comunicar bien. Lo importante es captar la atención al principio, explicar el beneficio con claridad y terminar con una acción concreta. En este bloque se enseña a evitar frases vacías, textos demasiado generales y mensajes que hablan solo del negocio. El alumnado practica cómo escribir pensando en la persona que lee.", example:"Ejemplo: en lugar de nuevas plazas abiertas, puede resultar más eficaz decir si quieres mejorar tus competencias digitales y acceder a nuevas oportunidades, ya puedes reservar tu plaza."},
+          {title:"4. Imagen y diseño: comunicar mejor con menos elementos", text:"El contenido visual debe facilitar la comprensión, no distraer. Se trabaja cómo usar títulos claros, tipografías legibles, pocos colores y una estructura limpia. Este bloque ayuda al alumnado a entender que una publicación sencilla y clara puede ser mucho más eficaz que un diseño recargado. También se introduce la idea de coherencia visual como parte de la identidad profesional o comercial.", example:"Ejemplo: una publicación con un titular claro, fondo limpio y llamada a la acción visible suele funcionar mejor que un cartel lleno de texto pequeño y demasiados colores."}
+        ],
+        guidedPractice:[
+          "Elige una academia, comercio o profesional y define 4 objetivos posibles para sus redes sociales.",
+          "Diseña una semana de contenidos combinando publicaciones informativas, de confianza, educativas y promocionales.",
+          "Redacta tres textos breves para una misma oferta: uno para Instagram, otro para Facebook y otro para LinkedIn.",
+          "Crea una propuesta visual sencilla describiendo titular, imagen principal y llamada a la acción."
+        ],
+        reflectionQuestions:[
+          "¿Estoy publicando con una finalidad clara o solo por estar presente?",
+          "¿Qué tipo de contenido genera más confianza en un negocio pequeño?",
+          "¿Qué errores visuales o de redacción veo a menudo en redes sociales?",
+          "¿Cómo puedo simplificar un mensaje para que se entienda mejor y genere más interés?"
+        ],
+        tools:["Canva","Meta Business Suite","LinkedIn","calendario editorial"],
+        activity:"Crea una semana completa de publicaciones para una academia, tienda o profesional, incluyendo objetivo, texto, imagen sugerida y llamada a la acción.",
+        evidence:"Entrega de un calendario editorial con al menos 7 publicaciones desarrolladas.",
+        finalTask:"Elabora un mini plan de contenidos con una semana completa de publicaciones, objetivos por pieza y coherencia visual básica.",
+        assessmentCriteria:[
+          "Identifica correctamente la finalidad de cada contenido.",
+          "Organiza un calendario sencillo, realista y coherente.",
+          "Redacta publicaciones claras, útiles y orientadas a la acción.",
+          "Propone piezas visuales comprensibles y alineadas con el mensaje."
+        ]
+      },
+      {
+        id: 5,
+        title: "Herramientas digitales e IA para marketing",
+        hours: 8,
+        intro: "Este módulo incorpora herramientas actuales que ayudan a trabajar más rápido y mejor. Se insiste en un uso responsable: la tecnología ayuda, pero la persona debe revisar, adaptar y tomar decisiones. El alumnado aprende a utilizar herramientas digitales e inteligencia artificial como apoyo para tareas reales de marketing, comunicación, búsqueda de empleo y organización profesional.",
+        objectives:[
+          "Utilizar herramientas digitales para crear y organizar tareas de marketing.",
+          "Aprender a redactar prompts simples y útiles.",
+          "Aplicar la IA con sentido crítico en la búsqueda de empleo y en proyectos reales.",
+          "Entender los límites de la automatización y la importancia de la revisión humana."
+        ],
+        lessons:[
+          {title:"Canva, IA y productividad", text:"Se explora cómo usar herramientas visuales y de texto para crear publicaciones, ideas, anuncios, presentaciones y borradores de campaña. El alumnado entiende que estas herramientas no sustituyen el criterio profesional, pero sí pueden acelerar el trabajo y abrir nuevas posibilidades a perfiles que empiezan."},
+          {title:"Prompts útiles", text:"El alumnado aprende a pedir a la IA títulos, publicaciones, ideas de campañas, correos, anuncios y resúmenes. Se trabajan plantillas sencillas de prompt y revisión del resultado. Se insiste en pedir contexto, objetivo, público y tono para obtener mejores respuestas."},
+          {title:"Automatización básica", text:"Se introducen flujos simples como reutilizar contenidos, agrupar ideas, planificar por bloques y apoyarse en plantillas para ahorrar tiempo. Se explican automatizaciones sencillas que no requieren nivel técnico alto, pero mejoran la productividad."},
+          {title:"Uso ético y responsable", text:"Se insiste en revisar la información generada, evitar copiar sin criterio y adaptar siempre los textos a la situación real, al público y al contexto profesional. El alumnado comprende que usar IA bien implica supervisar, corregir y decidir."}
+        ],
+        keyConcepts:["Inteligencia artificial","Prompt","Productividad","Automatización","Revisión humana","Borrador","Adaptación","Plantilla","Contexto","Uso responsable"],
+        contentBlocks:[
+          {title:"1. La IA como asistente, no como sustituto", text:"Uno de los mensajes centrales de este módulo es que la inteligencia artificial puede ayudar mucho, pero no debe actuar sin supervisión. Sirve para proponer ideas, acelerar borradores, reorganizar textos, generar estructuras o desbloquear la creatividad. Sin embargo, la calidad final depende de la persona que revisa, selecciona y adapta. Este bloque ayuda al alumnado a entender la IA como una herramienta de apoyo y no como una solución mágica.", example:"Ejemplo: una IA puede proponer 10 titulares para una campaña, pero será la persona quien elija el más adecuado según el público, el contexto y el tono de la marca."},
+          {title:"2. Cómo hacer buenas peticiones: prompts claros y útiles", text:"La calidad de la respuesta depende en gran parte de la calidad de la petición. En este bloque se enseña a estructurar prompts con cuatro piezas básicas: qué necesito, para quién, con qué objetivo y con qué tono o formato. El alumnado practica cómo pasar de instrucciones vagas a solicitudes claras, obteniendo resultados mucho más aprovechables.", example:"Ejemplo: no es lo mismo pedir dame un texto para redes que pedir redacta una publicación para Facebook dirigida a personas desempleadas interesadas en mejorar su empleabilidad, con tono cercano y llamada final a solicitar información."},
+          {title:"3. Herramientas que ahorran tiempo en tareas repetitivas", text:"En marketing hay muchas tareas pequeñas que consumen tiempo: reescribir textos, resumir ideas, convertir una lista en un calendario, generar variantes de un anuncio o preparar un esquema de campaña. Este bloque muestra cómo apoyarse en herramientas digitales para reducir tiempo de preparación y concentrar el esfuerzo en revisar, mejorar y decidir.", example:"Ejemplo: a partir de una idea base, una herramienta puede generar varias versiones de un anuncio, un correo y una publicación para redes, que luego se revisan y adaptan manualmente."},
+          {title:"4. Riesgos frecuentes y cómo evitarlos", text:"No todo lo que genera una herramienta es correcto, original o adecuado. Puede haber errores, repeticiones, datos débiles, tono poco natural o mensajes que no encajan con el público. En este bloque se trabaja la revisión crítica y el criterio profesional. El alumnado aprende a detectar fallos, comprobar la calidad del resultado y reescribir cuando haga falta.", example:"Ejemplo: si un texto suena muy genérico o no se adapta al negocio concreto, hay que corregirlo y añadir detalles reales para que resulte creíble y útil."}
+        ],
+        guidedPractice:[
+          "Escribe tres prompts distintos para pedir a la IA una publicación, un correo y una idea de campaña.",
+          "Genera un borrador de contenido y revísalo mejorando claridad, tono y adecuación al público.",
+          "Convierte una lista de ideas sueltas en un pequeño calendario de publicaciones con ayuda de herramientas digitales.",
+          "Compara un texto generado automáticamente con una versión revisada por ti y señala qué mejoras has introducido."
+        ],
+        reflectionQuestions:[
+          "¿Estoy usando la IA para pensar mejor o para evitar pensar?",
+          "¿Qué tareas me ahorra realmente una herramienta digital?",
+          "¿Qué errores debo aprender a detectar cuando utilizo contenido generado?",
+          "¿Cómo puedo aprovechar estas herramientas de forma profesional y responsable?"
+        ],
+        tools:["ChatGPT","Canva","Google Sheets","plantillas de prompts"],
+        activity:"Genera con IA un anuncio, un correo promocional, un calendario de ideas y una propuesta breve de campaña; después revísalo y mejóralo manualmente.",
+        evidence:"Dossier breve con ejemplos de uso de IA antes y después de la revisión humana.",
+        finalTask:"Prepara una pequeña carpeta de trabajo con tres prompts útiles, tres resultados generados y sus versiones revisadas manualmente, explicando qué has corregido y por qué.",
+        assessmentCriteria:[
+          "Redacta prompts claros y bien orientados al objetivo.",
+          "Utiliza herramientas digitales para agilizar tareas reales.",
+          "Revisa críticamente los resultados generados y los mejora.",
+          "Demuestra comprensión del uso ético y responsable de la IA."
+        ]
+      },
+      {
+        id: 6,
+        title: "Proyecto final orientado al empleo",
+        hours: 8,
+        intro: "El curso culmina con una producción final que permite demostrar lo aprendido. Este módulo conecta la formación con el mercado laboral mediante un trabajo aplicable y presentable. El objetivo no es hacer un proyecto excesivamente complejo, sino reunir de forma ordenada conocimientos, criterio y capacidad de comunicación para que el alumnado pueda mostrar una evidencia útil en entrevistas, candidaturas o procesos de inserción laboral.",
+        objectives:[
+          "Integrar conocimientos de marketing, comunicación y herramientas digitales.",
+          "Defender un proyecto con claridad y enfoque profesional.",
+          "Salir del curso con una evidencia útil para entrevistas o candidaturas.",
+          "Diseñar un plan de acción personal para seguir mejorando después del curso."
+        ],
+        lessons:[
+          {title:"Cómo plantear el proyecto", text:"Se define un negocio real o ficticio, un objetivo, un público y una propuesta de acción. El alumnado aprende a simplificar y a priorizar lo importante. El proyecto debe ser realista, claro y defendible, no una acumulación de ideas sueltas."},
+          {title:"Presentación profesional", text:"Se enseña a estructurar una presentación breve con problema, solución, público, mensajes, canales y resultados esperados. También se trabaja la defensa oral, la claridad visual y la forma de explicar el trabajo con seguridad y sin tecnicismos innecesarios."},
+          {title:"Cómo mostrarlo en una entrevista", text:"El alumnado practica cómo explicar su proyecto como muestra de iniciativa, competencia digital y orientación a resultados. Se entrena la capacidad de relacionar el trabajo realizado con lo que una empresa puede necesitar."},
+          {title:"Plan de acción de 30 días", text:"Se diseña un itinerario personal para seguir mejorando después del curso: actualizar perfil, practicar herramientas, publicar contenido, mejorar materiales y buscar oportunidades concretas. Se busca que el curso no termine en la última sesión, sino que tenga continuidad práctica."}
+        ],
+        keyConcepts:["Proyecto final","Presentación profesional","Defensa oral","Evidencia de aprendizaje","Empleabilidad","Plan de acción","Objetivo","Público","Resultados esperados","Mejora continua"],
+        contentBlocks:[
+          {title:"1. Un proyecto final no es un examen: es una prueba de valor", text:"Este bloque ayuda al alumnado a entender que el proyecto final no debe vivirse como una prueba memorística, sino como una demostración práctica de lo que ya sabe hacer. Lo importante es presentar un caso con lógica, estructura y utilidad. Un proyecto sencillo, bien explicado y coherente suele tener más valor que uno muy ambicioso pero confuso. Se trabaja la idea de mostrar criterio, orden y capacidad de propuesta.", example:"Ejemplo: una mini estrategia de marketing para una academia local puede ser una evidencia muy útil si explica claramente el objetivo, el público, los canales y el tipo de contenidos que se proponen."},
+          {title:"2. Cómo estructurar el trabajo para que resulte profesional", text:"Se enseña una estructura simple y eficaz: contexto, necesidad detectada, público objetivo, propuesta de valor, canales, acciones y resultados esperados. Esta plantilla ayuda al alumnado a no perderse y a construir una presentación clara. También se insiste en que cada parte debe relacionarse con la anterior, de modo que el proyecto tenga coherencia interna.", example:"Ejemplo: si el público objetivo son personas desempleadas adultas, los mensajes, canales y tono del proyecto deben adaptarse a esa realidad y no a un perfil juvenil o genérico."},
+          {title:"3. Presentar bien también es una competencia profesional", text:"Saber explicar el propio trabajo es tan importante como hacerlo. En este bloque se trabaja la presentación oral y visual: hablar con claridad, seguir un orden lógico, evitar exceso de texto y conectar lo realizado con necesidades reales. El alumnado aprende a defender su proyecto de forma breve y convincente, como si estuviera ante una entrevista, una empresa o una entidad formativa.", example:"Ejemplo: en lugar de leer diapositivas, el alumno puede explicar el problema detectado, la solución propuesta y qué beneficio aporta al negocio o al público objetivo."},
+          {title:"4. Del curso al empleo: cómo seguir avanzando", text:"El proyecto final también sirve como punto de partida para el siguiente paso: mejorar el perfil profesional, enriquecer el portafolio, preparar entrevistas y continuar practicando. Este bloque ayuda al alumnado a traducir lo aprendido en acciones concretas para las semanas posteriores. Se busca que cada persona salga del curso con un plan sencillo, realista y accionable.", example:"Ejemplo: una persona puede decidir dedicar las próximas cuatro semanas a mejorar su LinkedIn, publicar dos contenidos propios, adaptar su CV y presentarse a ofertas relacionadas con apoyo comercial o marketing junior."}
+        ],
+        guidedPractice:[
+          "Elige un negocio, proyecto o perfil profesional y define una necesidad concreta que pueda resolverse con acciones de marketing.",
+          "Organiza tu proyecto en una plantilla simple con objetivo, público, propuesta de valor, canales, mensaje y acciones.",
+          "Prepara una presentación breve de 5 a 7 diapositivas o apartados visuales.",
+          "Ensaya una defensa oral de 2 a 3 minutos explicando tu proyecto con claridad y lenguaje profesional."
+        ],
+        reflectionQuestions:[
+          "¿Qué demuestra mi proyecto sobre mí como profesional?",
+          "¿Estoy explicando mi propuesta con claridad o estoy mezclando demasiadas ideas?",
+          "¿Qué parte de mi trabajo puede resultar más valiosa en una entrevista?",
+          "¿Qué acciones concretas voy a realizar en los próximos 30 días para aprovechar mejor este curso?"
+        ],
+        tools:["Canva","PowerPoint","Google Slides","plantilla de proyecto"],
+        activity:"Entrega y defensa de un proyecto final de marketing para un negocio real o ficticio con estrategia básica, acciones concretas y presentación visual.",
+        evidence:"Proyecto final completo y exposición breve orientada a empleabilidad.",
+        finalTask:"Presenta un proyecto final con estructura profesional y acompáñalo de un plan personal de acción de 30 días para seguir mejorando tu perfil y tu empleabilidad.",
+        assessmentCriteria:[
+          "Integra de forma coherente los contenidos trabajados en el curso.",
+          "Presenta una propuesta clara, ordenada y útil.",
+          "Defiende oralmente el proyecto con seguridad y lógica.",
+          "Define un plan de acción realista para continuar avanzando tras finalizar la formación."
+        ]
+      }
+    ];
+
+    const moduleQuizzes = {
+      1:[
+        {question:"¿Qué idea describe mejor el marketing en este curso?", options:["Solo hacer publicidad","Conectar necesidades con propuestas de valor útiles","Vender rápido sin analizar al cliente","Diseñar carteles llamativos"], correct:1},
+        {question:"¿Cuál de estas competencias puede ser transferible a marketing?", options:["Atención al cliente y comunicación","No haber trabajado nunca","Ignorar al público objetivo","Evitar herramientas digitales"], correct:0},
+        {question:"¿Qué suele valorar una pyme en una oferta inicial?", options:["Solo títulos muy avanzados","Perfiles polivalentes con base práctica","No revisar la actitud","No necesitar comunicación"], correct:1}
+      ],
+      2:[
+        {question:"¿Qué es una propuesta de valor profesional?", options:["Una frase vacía para sonar mejor","Una forma clara de explicar qué aportas y a quién puedes ayudar","Una lista de cursos sin contexto","Una foto bonita en redes"], correct:1},
+        {question:"¿Qué mejora más un CV?", options:["Usar frases genéricas","Destacar funciones, logros y competencias transferibles","Copiar el texto de otra persona","Poner mucho diseño sin contenido"], correct:1},
+        {question:"¿Para qué sirve LinkedIn en este curso?", options:["Solo para entretenerse","Como escaparate profesional y red de oportunidades","Para publicar memes","Para sustituir toda búsqueda de empleo"], correct:1}
+      ],
+      3:[
+        {question:"¿Qué representa el embudo de marketing?", options:["El diseño de una web","El recorrido de una persona hasta confiar y decidir","Solo el momento de vender","Un programa de edición"], correct:1},
+        {question:"¿Qué error es frecuente al elegir canales digitales?", options:["Elegir según el objetivo","Querer estar en todas partes sin estrategia","Usar Google cuando procede","Atender por WhatsApp"], correct:1},
+        {question:"¿Qué mejora la segmentación?", options:["Dirigirse a todo el mundo igual","Definir un cliente ideal con necesidades concretas","No pensar en el público","Usar mensajes genéricos"], correct:1}
+      ],
+      4:[
+        {question:"¿Qué debe tener cada publicación?", options:["Solo un diseño bonito","Una finalidad clara","Mucho texto siempre","El mismo formato todas las semanas"], correct:1},
+        {question:"¿Para qué sirve un calendario editorial?", options:["Para improvisar más","Para ordenar frecuencia, temas y objetivos","Para publicar sin revisar","Para evitar cualquier planificación"], correct:1},
+        {question:"¿Qué mejora el copywriting básico?", options:["Mensajes claros con beneficio y llamada a la acción","Textos vagos","Publicaciones sin objetivo","Frases muy largas y confusas"], correct:0}
+      ],
+      5:[
+        {question:"¿Cuál es el mejor papel de la IA en este curso?", options:["Sustituir totalmente el criterio humano","Actuar como asistente para acelerar tareas y generar borradores","Publicar todo sin revisar","Eliminar la necesidad de pensar"], correct:1},
+        {question:"¿Qué mejora normalmente un prompt?", options:["Ser ambiguo","Indicar objetivo, público y tono","Pedir algo sin contexto","No concretar formato"], correct:1},
+        {question:"¿Qué debe hacerse con un texto generado por IA?", options:["Copiarlo siempre tal cual","Revisarlo, adaptarlo y corregirlo","Usarlo sin leerlo","Asumir que siempre es exacto"], correct:1}
+      ],
+      6:[
+        {question:"¿Qué debe demostrar el proyecto final?", options:["Memorización de teoría sin aplicación","Capacidad para integrar y presentar lo aprendido","Solo diseño visual","Un documento largo sin estructura"], correct:1},
+        {question:"¿Qué estructura ayuda a que el proyecto resulte profesional?", options:["Ideas mezcladas sin orden","Contexto, necesidad, público, propuesta y acciones","Solo una portada bonita","Muchos apartados sin relación"], correct:1},
+        {question:"¿Para qué sirve el plan de acción de 30 días?", options:["Para cerrar el curso sin continuidad","Para seguir mejorando empleabilidad y materiales tras finalizar","Para dejar de practicar","Para no revisar el perfil profesional"], correct:1}
+      ]
+    };
+
+    const moduleResources = {
+      1:[
+        {type:"PDF", title:"Guía básica de marketing", description:"Resumen visual de conceptos esenciales del módulo y vocabulario base.", content:[
+          "El marketing consiste en conectar una necesidad real con una propuesta de valor útil.",
+          "No se limita a vender: también sirve para atraer, explicar, generar confianza y fidelizar.",
+          "Está presente en muchos puestos de trabajo: comercio, atención al cliente, ventas, formación y apoyo digital.",
+          "Una buena comunicación ayuda a que una empresa resulte más visible, más clara y más útil para su público.",
+          "Comprender al cliente y comunicar beneficios es más eficaz que hablar solo del producto o servicio."
+        ]},
+        {type:"Plantilla", title:"Ficha de análisis de ofertas", description:"Documento para comparar ofertas y detectar competencias repetidas.", content:[
+          "Nombre del puesto y empresa o sector.",
+          "Funciones principales solicitadas.",
+          "Competencias técnicas pedidas.",
+          "Competencias personales o transversales.",
+          "Qué requisitos ya cumplo y cuáles necesito reforzar."
+        ]},
+        {type:"Checklist", title:"Mapa de empleabilidad", description:"Lista para identificar fortalezas transferibles y áreas a reforzar.", content:[
+          "Sé comunicarme con claridad por escrito o de forma oral.",
+          "Tengo experiencia en atención al público o relación con clientes.",
+          "Sé organizar tareas, tiempos o documentación.",
+          "Puedo aprender herramientas digitales nuevas con cierta rapidez.",
+          "Sé detectar qué habilidades mías pueden adaptarse a nuevos puestos."
+        ]}
+      ],
+      2:[
+        {type:"Plantilla", title:"Modelo de CV orientado a marketing", description:"Base editable para reformular experiencia y logros con enfoque profesional.", content:[
+          "Titular profesional claro: indica qué sabes hacer y hacia qué puesto te orientas.",
+          "Perfil profesional breve: resume experiencia, fortalezas y objetivo laboral en 4 o 5 líneas.",
+          "Experiencia reformulada: destaca funciones útiles, resultados y competencias transferibles.",
+          "Competencias clave: comunicación, herramientas digitales, organización, atención al cliente, redacción y apoyo comercial.",
+          "Adaptación final: revisa el CV según la oferta concreta a la que te presentas."
+        ]},
+        {type:"Guía", title:"Optimización de LinkedIn", description:"Pasos clave para mejorar titular, extracto, experiencia y visibilidad.", content:[
+          "Usa una foto profesional, clara y coherente con el puesto al que aspiras.",
+          "Crea un titular que explique tu perfil y no solo tu último cargo.",
+          "Redacta un extracto breve con quién eres, qué aportas y qué estás buscando.",
+          "Ordena la experiencia con lenguaje profesional y orientado a competencias.",
+          "Interactúa con contenido del sector para ganar visibilidad y reforzar tu posicionamiento."
+        ]},
+        {type:"Ejercicio", title:"Propuesta de valor personal", description:"Actividad guiada para definir qué aportas y a qué tipo de puesto encajas.", content:[
+          "Completa la frase: ayudo a... a conseguir... mediante...",
+          "Escribe tres fortalezas reales que una empresa podría valorar en tu perfil.",
+          "Identifica una experiencia previa que puedas reformular para un puesto de marketing, ventas o atención al cliente.",
+          "Redacta una presentación breve de 30 segundos sobre tu perfil profesional.",
+          "Elige una oferta concreta y ajusta tu propuesta de valor a esa necesidad."
+        ]}
+      ],
+      3:[
+        {type:"Plantilla", title:"Mini estrategia digital", description:"Esquema de una página para objetivo, público, canales y mensaje principal.", content:[
+          "Objetivo concreto: qué se quiere conseguir en 30 días, por ejemplo captar contactos o aumentar visibilidad.",
+          "Público objetivo: a quién se dirige la acción y qué necesidad tiene.",
+          "Propuesta de valor: qué beneficio claro se ofrece y por qué puede interesar.",
+          "Canales elegidos: dónde se comunicará el mensaje y por qué se ha elegido ese canal.",
+          "Acción principal: qué paso concreto se espera que dé la persona interesada."
+        ]},
+        {type:"Ficha", title:"Buyer persona simplificado", description:"Modelo práctico para describir cliente ideal sin complicaciones.", content:[
+          "Edad aproximada o etapa vital del público.",
+          "Problema o necesidad principal que tiene ahora.",
+          "Qué desea conseguir o mejorar.",
+          "Dónde suele informarse o buscar soluciones.",
+          "Qué objeción puede frenar su decisión."
+        ]},
+        {type:"Resumen", title:"Embudo de marketing fácil", description:"Infografía textual para comprender el recorrido del cliente.", content:[
+          "Atracción: la persona descubre que existes mediante una publicación, búsqueda o recomendación.",
+          "Interés: empieza a prestar atención porque el mensaje conecta con una necesidad real.",
+          "Confianza: compara, lee más información y busca señales de credibilidad.",
+          "Conversión: decide contactar, comprar, matricularse o pedir información.",
+          "Fidelización: mantiene relación contigo y puede volver o recomendarte."
+        ]}
+      ],
+      4:[
+        {type:"Calendario", title:"Planificador semanal de contenidos", description:"Tabla sencilla para organizar publicaciones por objetivo y formato.", content:[
+          "Lunes: contenido útil o educativo para atraer atención y aportar valor.",
+          "Miércoles: contenido de confianza, por ejemplo testimonio, caso o experiencia.",
+          "Viernes: contenido promocional con llamada a la acción clara.",
+          "Define para cada publicación su objetivo: informar, conectar, demostrar o invitar a actuar.",
+          "Indica también formato sugerido: imagen, carrusel, texto breve, vídeo corto o historia."
+        ]},
+        {type:"Guía", title:"Copywriting básico para redes", description:"Estructuras breves para mejorar textos y llamadas a la acción.", content:[
+          "Empieza con una frase que conecte con un problema, deseo o necesidad real.",
+          "Explica el beneficio con palabras claras y sin rodeos.",
+          "Evita frases vacías como somos los mejores si no aportan valor concreto.",
+          "Termina con una llamada a la acción simple: escríbenos, solicita información, reserva tu plaza o descubre más.",
+          "Revisa si el texto está centrado en el cliente o demasiado centrado en el negocio."
+        ]},
+        {type:"Plantilla", title:"Diseño visual limpio", description:"Criterios para crear piezas legibles, claras y profesionales.", content:[
+          "Usa un titular principal claro y fácil de leer en pocos segundos.",
+          "Reduce el texto a lo esencial para no saturar la pieza.",
+          "Mantén una jerarquía visual simple: título, apoyo visual y llamada a la acción.",
+          "Utiliza pocos colores y tipografías legibles para reforzar claridad y coherencia.",
+          "Comprueba que la imagen ayude a entender el mensaje y no distraiga de él."
+        ]}
+      ],
+      5:[
+        {type:"Pack", title:"Prompts esenciales del módulo", description:"Colección inicial de instrucciones para publicaciones, correos y campañas.", content:[
+          "Redacta una publicación para Facebook dirigida a personas desempleadas interesadas en mejorar su empleabilidad, con tono cercano y llamada a solicitar información.",
+          "Escribe un correo breve para presentar un curso de marketing a un negocio local, destacando beneficios prácticos y cierre claro.",
+          "Propón 5 ideas de contenido para una academia que quiere atraer alumnado adulto.",
+          "Genera tres versiones de un anuncio corto cambiando tono, público y objetivo.",
+          "Resume una idea de campaña en formato simple: objetivo, público, mensaje y acción esperada."
+        ]},
+        {type:"Checklist", title:"Revisión humana de IA", description:"Pasos para comprobar tono, claridad, adecuación y calidad del resultado.", content:[
+          "Comprueba si el texto realmente responde al objetivo pedido.",
+          "Revisa si el tono encaja con el público y con la situación profesional.",
+          "Elimina frases genéricas, repetitivas o poco creíbles.",
+          "Añade detalles reales del negocio, curso o contexto para mejorar utilidad.",
+          "Corrige errores, simplifica el lenguaje y deja una llamada a la acción clara cuando sea necesaria."
+        ]},
+        {type:"Plantilla", title:"Comparativa antes y después", description:"Formato para mostrar mejoras introducidas tras revisar contenido generado.", content:[
+          "Versión inicial generada por IA: copia el borrador tal como salió.",
+          "Versión revisada: reescribe el texto con mejoras de tono, claridad y concreción.",
+          "Cambios introducidos: señala qué has eliminado, añadido o reformulado.",
+          "Motivo de la mejora: explica por qué la nueva versión resulta más útil o profesional.",
+          "Aprendizaje final: resume qué te ha enseñado la comparación sobre el uso responsable de la IA."
+        ]}
+      ],
+      6:[
+        {type:"Plantilla", title:"Estructura del proyecto final", description:"Modelo para ordenar contexto, público, propuesta, canales y acciones.", content:[
+          "Contexto: explica de forma breve qué negocio, proyecto o perfil profesional has elegido.",
+          "Necesidad detectada: señala el problema o reto principal que justifica tu propuesta.",
+          "Público objetivo: define a quién te diriges y qué necesita conseguir.",
+          "Propuesta de valor: resume qué solución planteas y por qué puede funcionar.",
+          "Canales y acciones: concreta dónde se comunicará la propuesta y qué pasos se van a ejecutar."
+        ]},
+        {type:"Guión", title:"Defensa oral breve", description:"Secuencia para presentar el proyecto de forma clara en 2 o 3 minutos.", content:[
+          "Empieza explicando el contexto y la necesidad detectada en una o dos frases.",
+          "Presenta el público objetivo y la propuesta de valor con lenguaje claro y directo.",
+          "Resume los canales o acciones principales sin entrar en detalles innecesarios.",
+          "Explica qué resultado esperas conseguir y por qué tu propuesta tiene sentido.",
+          "Cierra relacionando el proyecto con lo que demuestra sobre ti como profesional."
+        ]},
+        {type:"Plan", title:"Acción de 30 días", description:"Hoja de ruta para continuar mejorando empleabilidad después del curso.", content:[
+          "Semana 1: revisa tu CV, tu titular profesional y tu perfil digital.",
+          "Semana 2: mejora o amplía una muestra de trabajo para tu portafolio.",
+          "Semana 3: publica o comparte contenido sencillo relacionado con tu nuevo enfoque profesional.",
+          "Semana 4: presenta candidaturas, contacta con empresas o activa nuevas oportunidades.",
+          "Seguimiento: anota avances, obstáculos y próximos pasos para no perder continuidad."
+        ]}
+      ]
+    };
+
+    const faq = [
+      {q:"¿Necesito experiencia previa?", a:"No. El curso está pensado para personas desempleadas que quieren empezar desde cero y mejorar su empleabilidad con competencias de marketing muy prácticas."},
+      {q:"¿Qué aprenderé exactamente?", a:"Aprenderás fundamentos de marketing, marca personal, uso de redes sociales, creación de contenidos, herramientas digitales e inteligencia artificial aplicada a tareas reales."},
+      {q:"¿Sirve para buscar trabajo aunque no quiera ser especialista en marketing?", a:"Sí. Muchas de las competencias trabajadas sirven para comercio, atención al cliente, ventas, administración, autoempleo y mejora del perfil profesional."},
+      {q:"¿Habrá actividades prácticas?", a:"Sí. La web incluye enfoque por proyectos, ejercicios por módulo, casos prácticos y un proyecto final orientado a demostrar competencias reales."}
+    ];
+
+    let currentModuleIndex = 0;
+    const quizAnswers = {};
+
+    const el = (id) => document.getElementById(id);
+
+    function renderModuleList(search = ""){
+      const wrap = el('moduleList');
+      wrap.innerHTML = '';
+      const s = search.trim().toLowerCase();
+      modules.filter(m => {
+        const haystack = (m.title + ' ' + m.intro + ' ' + m.keyConcepts.join(' ')).toLowerCase();
+        return haystack.includes(s);
+      }).forEach((m) => {
+        const realIndex = modules.findIndex(x => x.id === m.id);
+        const item = document.createElement('button');
+        item.className = 'module-item' + (realIndex === currentModuleIndex ? ' active' : '');
+        item.innerHTML = `<div class="small">Módulo ${m.id}</div><div class="title">${m.title}</div><div class="hours">${m.hours} horas</div>`;
+        item.onclick = () => { currentModuleIndex = realIndex; renderAll(); };
+        wrap.appendChild(item);
+      });
+    }
+
+    function renderCurrentModule(){
+      const m = modules[currentModuleIndex];
+      el('modulePill').textContent = `Módulo ${m.id}`;
+      el('moduleTitle').textContent = m.title;
+      el('moduleIntro').textContent = m.intro;
+      el('moduleFinalTask').textContent = m.finalTask;
+      el('activeModuleName').textContent = m.title;
+      el('activeModuleHours').textContent = `${m.hours} horas · contenido guiado`;
+      el('activeConceptsCount').textContent = m.keyConcepts.length;
+      const progress = Math.round(((currentModuleIndex + 1) / modules.length) * 100);
+      el('progressPercent').textContent = progress + '%';
+      el('progressBar').style.width = progress + '%';
+
+      el('objectivesList').innerHTML = m.objectives.map(t => `<div class="list-item"><span class="check">✔</span><span>${t}</span></div>`).join('');
+      el('conceptsTags').innerHTML = m.keyConcepts.map(t => `<span class="tag">${t}</span>`).join('');
+      el('lessonsWrap').innerHTML = m.lessons.map((l, i) => `<div class="lesson"><small>Lección ${i+1}</small><h5>${l.title}</h5><p>${l.text}</p></div>`).join('');
+      el('practiceList').innerHTML = m.guidedPractice.map(t => `<div class="list-item"><span class="check">✔</span><span>${t}</span></div>`).join('');
+      el('reflectionList').innerHTML = m.reflectionQuestions.map(t => `<div class="list-item"><span class="check">💡</span><span>${t}</span></div>`).join('');
+      el('toolsTags').innerHTML = m.tools.map(t => `<span class="tag">${t}</span>`).join('');
+      el('contentBlocksWrap').innerHTML = m.contentBlocks.map(b => `
+        <div class="resource-content card">
+          <h5>${b.title}</h5>
+          <p>${b.text}</p>
+          <div class="soft-card" style="margin-top:14px">
+            <h4>Ejemplo aplicado</h4>
+            <div style="color:#334155;line-height:1.7">${b.example}</div>
+          </div>
+        </div>`).join('');
+      el('activityText').textContent = m.activity;
+      el('evidenceText').textContent = m.evidence;
+      el('criteriaList').innerHTML = m.assessmentCriteria.map(t => `<div class="list-item"><span class="check">✔</span><span>${t}</span></div>`).join('');
+
+      renderResources(m.id);
+      renderQuiz(m.id);
+    }
+
+    function renderResources(moduleId){
+      const items = moduleResources[moduleId] || [];
+      el('resourcesCount').textContent = items.length;
+      el('resourcesGrid').innerHTML = items.map(r => `
+        <div class="resource-card card">
+          <div class="eyebrow" style="font-size:11px">${r.type}</div>
+          <h5>${r.title}</h5>
+          <p>${r.description}</p>
+          <div class="resource-state">${r.content ? 'Recurso real integrado en el aula' : 'Recurso preparado para versión descargable'}</div>
+        </div>`).join('');
+
+      const full = items.filter(r => Array.isArray(r.content));
+      el('resourceFull').innerHTML = full.map(r => `
+        <div class="resource-content card">
+          <div class="eyebrow" style="font-size:11px">${r.type}</div>
+          <h5>${r.title}</h5>
+          <p>${r.description}</p>
+          <div class="list" style="margin-top:14px">
+            ${r.content.map(t => `<div class="list-item"><span class="check">✔</span><span>${t}</span></div>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function getAnswersFor(moduleId){
+      const quiz = moduleQuizzes[moduleId] || [];
+      if(!quizAnswers[moduleId]) quizAnswers[moduleId] = Array(quiz.length).fill(null);
+      return quizAnswers[moduleId];
+    }
+
+    function scoreModule(moduleId){
+      const quiz = moduleQuizzes[moduleId] || [];
+      const answers = getAnswersFor(moduleId);
+      return quiz.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+    }
+
+    function moduleCompleted(moduleId){
+      const answers = getAnswersFor(moduleId);
+      return answers.length > 0 && answers.every(a => a !== null);
+    }
+
+    function renderQuiz(moduleId){
+      const quiz = moduleQuizzes[moduleId] || [];
+      const answers = getAnswersFor(moduleId);
+      const score = scoreModule(moduleId);
+      el('quizScore').textContent = `${score} / ${quiz.length}`;
+      el('quizWrap').innerHTML = quiz.map((q, qi) => `
+        <div class="question">
+          <h5>${qi+1}. ${q.question}</h5>
+          <div class="options">
+            ${q.options.map((opt, oi) => `<button class="option ${answers[qi]===oi?'selected':''}" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('')}
+          </div>
+        </div>`).join('');
+
+      el('quizWrap').querySelectorAll('.option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = Number(btn.dataset.q);
+          const o = Number(btn.dataset.o);
+          quizAnswers[moduleId][q] = o;
+          renderQuiz(moduleId);
+          updateCertificate();
+        });
+      });
+
+      const half = Math.ceil(quiz.length / 2);
+      el('quizFeedback').textContent = score === 0 && answers.every(a => a === null)
+        ? 'Selecciona respuestas para ver tu resultado.'
+        : score === quiz.length
+          ? 'Excelente. Has comprendido muy bien el módulo. Puedes avanzar con una base sólida.'
+          : score >= half
+            ? 'Buen progreso. Ya dominas una parte importante del contenido, aunque conviene repasar algunos conceptos antes de seguir.'
+            : 'Todavía necesitas repasar el módulo. Vuelve a las lecciones guiadas y a los ejemplos aplicados antes de avanzar.';
+
+      el('resetQuiz').onclick = () => {
+        quizAnswers[moduleId] = Array(quiz.length).fill(null);
+        renderQuiz(moduleId);
+        updateCertificate();
+      };
+    }
+
+    function updateCertificate(){
+      const completed = modules.filter(m => moduleCompleted(m.id)).length;
+      const perfect = modules.filter(m => scoreModule(m.id) === (moduleQuizzes[m.id] || []).length && (moduleQuizzes[m.id] || []).length > 0).length;
+      const ready = completed === modules.length;
+      el('completedCount').textContent = `${completed}/${modules.length}`;
+      el('certCompleted').textContent = `${completed}/${modules.length}`;
+      el('perfectModules').textContent = `${perfect}/${modules.length}`;
+      el('certificateStatus').textContent = ready ? 'Certificado desbloqueado' : 'Certificado en progreso';
+      el('certificateStatus').className = ready ? 'status-ok' : 'status-warn';
+      el('diplomaState').textContent = ready ? 'Desbloqueado' : 'En progreso';
+    }
+
+    function renderAccordion(){
+      const wrap = el('accordion');
+      wrap.innerHTML = modules.map((m, i) => `
+        <div class="card acc ${i===0?'open':''}">
+          <div class="acc-head" data-acc="${i}">
+            <div class="left">
+              <div style="font-size:28px">📘</div>
+              <div>
+                <div class="pill">Módulo ${m.id}</div>
+                <h3>${m.title}</h3>
+                <p>${m.hours} horas</p>
+              </div>
+            </div>
+            <div style="font-weight:700;color:#64748b">Ver contenido</div>
+          </div>
+          <div class="acc-body">
+            <div class="soft-card" style="margin-top:16px"><h4>Introducción del módulo</h4><div style="line-height:1.75;color:#334155">${m.intro}</div></div>
+            <div class="two-col" style="margin-top:16px">
+              <div>
+                <h4 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#64748b">Objetivos de aprendizaje</h4>
+                <div class="list">${m.objectives.map(t=>`<div class="list-item"><span class="check">✔</span><span>${t}</span></div>`).join('')}</div>
+              </div>
+              <div>
+                <h4 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#64748b">Herramientas y recursos</h4>
+                <div class="tags">${m.tools.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+              </div>
+            </div>
+            <div style="margin-top:18px">
+              <h4 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#64748b">Desarrollo de contenidos</h4>
+              <div class="resource-full" style="margin-top:12px">${m.lessons.map(l=>`<div class="resource-content card"><h5>${l.title}</h5><p>${l.text}</p></div>`).join('')}</div>
+            </div>
+            <div class="two-col" style="margin-top:18px">
+              <div class="soft-card"><h4>Actividad práctica</h4><div style="line-height:1.75;color:#334155">${m.activity}</div></div>
+              <div class="soft-card"><h4>Evidencia evaluable</h4><div style="line-height:1.75;color:#334155">${m.evidence}</div></div>
+            </div>
+          </div>
+        </div>`).join('');
+
+      wrap.querySelectorAll('.acc-head').forEach(head => {
+        head.addEventListener('click', () => {
+          head.parentElement.classList.toggle('open');
+        });
+      });
+    }
+
+    function renderAll(){
+      renderModuleList(el('moduleSearch').value || '');
+      renderCurrentModule();
+      updateCertificate();
+    }
+
+    el('moduleSearch').addEventListener('input', (e) => renderModuleList(e.target.value));
+    el('prevModule').addEventListener('click', () => { currentModuleIndex = Math.max(0, currentModuleIndex - 1); renderAll(); });
+    el('nextModule').addEventListener('click', () => { currentModuleIndex = Math.min(modules.length - 1, currentModuleIndex + 1); renderAll(); });
+
+    renderAccordion();
+    renderAll();
+  </script>
+</body>
+</html>
